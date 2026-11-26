@@ -1,0 +1,18 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Staff dashboard | University of Boumerdes{% endblock %}
+{% block content %}
+<section id="page-staff" class="page-section active">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="mb-10">
+      <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Administration</span>
+      <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Student requests</h1>
+      <p class="text-slate-400 text-sm sm:text-base mt-2">Review the requests sent by students, update their status and leave a message. Students are notified by e-mail.</p>
+    </div>
+    <div id="staffRoot"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'portal/js/staff.js' %}"></script>
+{% endblock %}

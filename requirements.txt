@@ -1,0 +1,4 @@
+# Everything needed to run the whole project locally (one virtualenv).
+-r backend/requirements.txt
+-r frontend/requirements.txt
+-e backend/shared

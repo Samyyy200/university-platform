@@ -1,0 +1,1124 @@
+[
+ {
+  "code": "info",
+  "name": "Computer Science (Engineering)",
+  "short_name": "Informatique",
+  "order": 1,
+  "department": "Département d'Informatique — Bloc 5",
+  "description": "Computer Science Engineering (Software Engineering, Years 1–5).",
+  "years": [
+   {
+    "code": "1ère Année",
+    "title": "Première année Ingénieur",
+    "specialty": "Tronc commun Informatique",
+    "default_semester": "S1",
+    "order": 1,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": [
+       {
+        "name": "ALGEBRE1",
+        "category": "math"
+       },
+       {
+        "name": "ANALYSE1",
+        "category": "math"
+       },
+       {
+        "name": "ASD1 (Algorithmes et Structures de Données)",
+        "category": "info"
+       },
+       {
+        "name": "ARCH ORD (Architecture des Ordinateurs)",
+        "category": "info"
+       },
+       {
+        "name": "ISE (Introduction aux Systèmes d'Exploitation)",
+        "category": "info"
+       },
+       {
+        "name": "BTW",
+        "category": "comp"
+       },
+       {
+        "name": "TEC",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": [
+       {
+        "name": "Algèbre1",
+        "category": "math"
+       },
+       {
+        "name": "Analyse1",
+        "category": "math"
+       },
+       {
+        "name": "ASD / ALGO S D",
+        "category": "info"
+       },
+       {
+        "name": "ISE",
+        "category": "info"
+       },
+       {
+        "name": "LM (Logique Mathématique)",
+        "category": "math"
+       },
+       {
+        "name": "Proba Stat / PS (Probabilités et Statistiques)",
+        "category": "math"
+       },
+       {
+        "name": "TEO",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "2ème Année",
+    "title": "Deuxième année Ingénieur",
+    "specialty": "Informatique Ingénieur",
+    "default_semester": "S3",
+    "order": 2,
+    "semesters": [
+     {
+      "code": "S3",
+      "order": 1,
+      "modules": [
+       {
+        "name": "ALGEBRE",
+        "category": "math"
+       },
+       {
+        "name": "AM (Analyse Mathématique)",
+        "category": "math"
+       },
+       {
+        "name": "PROBA STAT",
+        "category": "math"
+       },
+       {
+        "name": "ALGO é COMPLEXITE",
+        "category": "info"
+       },
+       {
+        "name": "SFSD",
+        "category": "info"
+       },
+       {
+        "name": "ARCHITECTURE DES ORDINATEURS",
+        "category": "info"
+       },
+       {
+        "name": "POO (Programmation Orientée Objet)",
+        "category": "info"
+       },
+       {
+        "name": "ENTREPRENARIAT",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S4",
+      "order": 2,
+      "modules": [
+       {
+        "name": "POO",
+        "category": "info"
+       },
+       {
+        "name": "IBD (Introduction aux Bases de Données)",
+        "category": "info"
+       },
+       {
+        "name": "IRI (Introduction aux Réseaux Informatiques)",
+        "category": "info"
+       },
+       {
+        "name": "ISI (Introduction aux Systèmes d'Information)",
+        "category": "info"
+       },
+       {
+        "name": "TL (Théorie des Langages)",
+        "category": "info"
+       },
+       {
+        "name": "THG (Théorie des Graphes)",
+        "category": "math"
+       },
+       {
+        "name": "PRO PLI",
+        "category": "info"
+       },
+       {
+        "name": "ANGLAIS",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "3ème Année",
+    "title": "Troisième année Ingénieur",
+    "specialty": "Informatique Ingénieur",
+    "default_semester": "S5",
+    "order": 3,
+    "semesters": [
+     {
+      "code": "S5",
+      "order": 1,
+      "modules": [
+       {
+        "name": "GL (Génie Logiciel)",
+        "category": "info"
+       },
+       {
+        "name": "SYS2 (Systèmes d'Exploitation 2)",
+        "category": "info"
+       },
+       {
+        "name": "FIA (Fondements de l'Intelligence Artificielle)",
+        "category": "info"
+       },
+       {
+        "name": "ACA",
+        "category": "info"
+       },
+       {
+        "name": "Adm Arch",
+        "category": "info"
+       },
+       {
+        "name": "Top",
+        "category": "math"
+       }
+      ]
+     },
+     {
+      "code": "S6",
+      "order": 2,
+      "modules": [
+       {
+        "name": "COMPILATION",
+        "category": "info"
+       },
+       {
+        "name": "PWEB (Programmation Web)",
+        "category": "info"
+       },
+       {
+        "name": "ISEC (Sécurité Informatique)",
+        "category": "info"
+       },
+       {
+        "name": "BDD OPTM GAC (Bases de Données)",
+        "category": "info"
+       },
+       {
+        "name": "ANALYSE N2 (Analyse Numérique 2)",
+        "category": "math"
+       },
+       {
+        "name": "CL",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "4ème Année",
+    "title": "Quatrième année Ingénieur",
+    "specialty": "Génie Logiciel",
+    "default_semester": "S7",
+    "order": 4,
+    "semesters": [
+     {
+      "code": "S7",
+      "order": 1,
+      "modules": [
+       {
+        "name": "IHM (Interaction Homme-Machine)",
+        "category": "info"
+       },
+       {
+        "name": "DM (Data Mining)",
+        "category": "info"
+       },
+       {
+        "name": "COMP2 (Compilation 2)",
+        "category": "info"
+       },
+       {
+        "name": "CABD",
+        "category": "info"
+       },
+       {
+        "name": "GP (Gestion de Projets)",
+        "category": "comp"
+       },
+       {
+        "name": "WAMS",
+        "category": "info"
+       },
+       {
+        "name": "MMA",
+        "category": "math"
+       },
+       {
+        "name": "RP",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S8",
+      "order": 2,
+      "modules": [
+       {
+        "name": "AL",
+        "category": "info"
+       },
+       {
+        "name": "TLAQ",
+        "category": "info"
+       },
+       {
+        "name": "BDBD",
+        "category": "info"
+       },
+       {
+        "name": "MGPL",
+        "category": "comp"
+       },
+       {
+        "name": "SEM",
+        "category": "comp"
+       },
+       {
+        "name": "MEP",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "5ème Année",
+    "title": "Cinquième année Ingénieur",
+    "specialty": "Génie Logiciel",
+    "default_semester": "S9",
+    "order": 5,
+    "semesters": [
+     {
+      "code": "S9",
+      "order": 1,
+      "modules": [
+       {
+        "name": "Méthodes formelles pour GL",
+        "category": "info"
+       },
+       {
+        "name": "DevOps & Cloud Computing",
+        "category": "info"
+       },
+       {
+        "name": "Sécurité Logicielle",
+        "category": "info"
+       },
+       {
+        "name": "Développement mobile",
+        "category": "info"
+       },
+       {
+        "name": "Développement de logiciels",
+        "category": "info"
+       },
+       {
+        "name": "Internet of Things (IoT) : Concepts",
+        "category": "info"
+       },
+       {
+        "name": "Conception de jeux vidéo Théorie et Pratique",
+        "category": "info"
+       },
+       {
+        "name": "Aspects juridiques",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S10",
+      "order": 2,
+      "modules": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "st",
+  "name": "Science & Technology (ST)",
+  "short_name": "ST",
+  "order": 2,
+  "department": "Faculté des Sciences",
+  "description": "ST Common Core (L1), Electronics (L2–L3) & Master in Embedded Systems (M1–M2).",
+  "years": [
+   {
+    "code": "L1",
+    "title": "Première année",
+    "specialty": "Tronc commun ST",
+    "default_semester": "S1",
+    "order": 1,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": [
+       {
+        "name": "Analyse 1",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 1",
+        "category": "math"
+       },
+       {
+        "name": "Éléments de mécanique",
+        "category": "phys"
+       },
+       {
+        "name": "Structure de la matière",
+        "category": "phys"
+       },
+       {
+        "name": "Structure des ordinateurs et applications",
+        "category": "info"
+       },
+       {
+        "name": "Dimension éthique",
+        "category": "comp"
+       },
+       {
+        "name": "Les métiers en sciences et technologies",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": [
+       {
+        "name": "Analyse 2",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 2",
+        "category": "math"
+       },
+       {
+        "name": "Électricité et magnétisme",
+        "category": "phys"
+       },
+       {
+        "name": "Thermodynamique",
+        "category": "phys"
+       },
+       {
+        "name": "Initiation à la programmation (langage C)",
+        "category": "info"
+       },
+       {
+        "name": "Logiciels libres (Open Source)",
+        "category": "info"
+       }
+      ]
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     }
+    ]
+   },
+   {
+    "code": "L2",
+    "title": "Deuxième année",
+    "specialty": "Spécialité Électronique",
+    "default_semester": "S3",
+    "order": 2,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": [
+       {
+        "name": "Analyse 3",
+        "category": "math"
+       },
+       {
+        "name": "Ondes et vibrations",
+        "category": "phys"
+       },
+       {
+        "name": "Électronique fondamentale 1",
+        "category": "elec"
+       },
+       {
+        "name": "Électrotechnique 1",
+        "category": "elec"
+       },
+       {
+        "name": "Probabilités et statistique",
+        "category": "math"
+       },
+       {
+        "name": "Programmation Python",
+        "category": "info"
+       },
+       {
+        "name": "Énergies et environnement",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": [
+       {
+        "name": "Électronique fondamentale 2",
+        "category": "elec"
+       },
+       {
+        "name": "Logique combinatoire et séquentielle",
+        "category": "elec"
+       },
+       {
+        "name": "Théorie du signal",
+        "category": "elec"
+       },
+       {
+        "name": "Composants électroniques",
+        "category": "elec"
+       },
+       {
+        "name": "Méthodes numériques",
+        "category": "math"
+       },
+       {
+        "name": "Mesures électriques et électroniques",
+        "category": "elec"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "L3",
+    "title": "Troisième année",
+    "specialty": "Spécialité Électronique",
+    "default_semester": "S5",
+    "order": 3,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     },
+     {
+      "code": "S5",
+      "order": 5,
+      "modules": [
+       {
+        "name": "Systèmes à microprocesseurs",
+        "category": "elec"
+       },
+       {
+        "name": "Fonctions de l'électronique",
+        "category": "elec"
+       },
+       {
+        "name": "Traitement du signal",
+        "category": "elec"
+       },
+       {
+        "name": "Réseaux informatiques locaux",
+        "category": "info"
+       },
+       {
+        "name": "Technologie des circuits intégrés",
+        "category": "elec"
+       },
+       {
+        "name": "Propagation des ondes et antennes",
+        "category": "phys"
+       },
+       {
+        "name": "Travaux avant-projet",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S6",
+      "order": 6,
+      "modules": [
+       {
+        "name": "Asservissements et régulation",
+        "category": "elec"
+       },
+       {
+        "name": "Capteurs et instrumentation",
+        "category": "elec"
+       },
+       {
+        "name": "Électronique de puissance",
+        "category": "elec"
+       },
+       {
+        "name": "Électronique des impulsions",
+        "category": "elec"
+       },
+       {
+        "name": "Optoélectronique",
+        "category": "elec"
+       },
+       {
+        "name": "Entrepreneuriat",
+        "category": "comp"
+       },
+       {
+        "name": "Projet de fin de cycle (PFC)",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "M1",
+    "title": "Première année Master",
+    "specialty": "Électronique des systèmes embarqués",
+    "default_semester": "M1",
+    "order": 4,
+    "semesters": [
+     {
+      "code": "M1",
+      "order": 1,
+      "modules": [
+       {
+        "name": "Systèmes embarqués avancés",
+        "category": "elec"
+       },
+       {
+        "name": "Architecture des processeurs avancés",
+        "category": "info"
+       },
+       {
+        "name": "Programmation avancée",
+        "category": "info"
+       },
+       {
+        "name": "Contrôle numérique et traitement du signal",
+        "category": "elec"
+       }
+      ]
+     },
+     {
+      "code": "S1",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 4,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 5,
+      "modules": []
+     }
+    ]
+   },
+   {
+    "code": "M2",
+    "title": "Deuxième année Master",
+    "specialty": "Électronique des systèmes embarqués",
+    "default_semester": "S3",
+    "order": 5,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": [
+       {
+        "name": "Conception des systèmes complexes et embarqués",
+        "category": "elec"
+       }
+      ]
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": [
+       {
+        "name": "Stage pratique",
+        "category": "comp"
+       },
+       {
+        "name": "Mémoire de Master",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "mi",
+  "name": "Mathematics (MI)",
+  "short_name": "MI",
+  "order": 3,
+  "department": "Département de Mathématiques — Bloc 3",
+  "description": "MI Common Core (L1), Bachelor in Mathematics (L2–L3) & Master in Mathematics (M1–M2).",
+  "years": [
+   {
+    "code": "L1",
+    "title": "Première année",
+    "specialty": "Tronc commun MI",
+    "default_semester": "S1",
+    "order": 1,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": [
+       {
+        "name": "Analyse 1",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 1",
+        "category": "math"
+       },
+       {
+        "name": "Algorithmique et structure de données 1",
+        "category": "info"
+       },
+       {
+        "name": "Structure machine 1",
+        "category": "info"
+       },
+       {
+        "name": "Terminologie scientifique",
+        "category": "comp"
+       },
+       {
+        "name": "Langue étrangère",
+        "category": "comp"
+       },
+       {
+        "name": "Physique 1 (ou Électronique)",
+        "category": "phys"
+       }
+      ]
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": [
+       {
+        "name": "Analyse 2",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 2",
+        "category": "math"
+       },
+       {
+        "name": "Algorithmique et structure de données 2",
+        "category": "info"
+       },
+       {
+        "name": "Structure machine 2",
+        "category": "info"
+       },
+       {
+        "name": "Probabilités et statistique descriptive",
+        "category": "math"
+       },
+       {
+        "name": "TIC",
+        "category": "info"
+       },
+       {
+        "name": "Outils de programmation pour les mathématiques",
+        "category": "info"
+       },
+       {
+        "name": "Physique 2 (Électricité générale)",
+        "category": "phys"
+       }
+      ]
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     }
+    ]
+   },
+   {
+    "code": "L2",
+    "title": "Deuxième année",
+    "specialty": "Mathématiques",
+    "default_semester": "S3",
+    "order": 2,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": [
+       {
+        "name": "Analyse 3",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 3",
+        "category": "math"
+       },
+       {
+        "name": "Introduction à la topologie",
+        "category": "math"
+       },
+       {
+        "name": "Analyse numérique 1",
+        "category": "math"
+       },
+       {
+        "name": "Logique mathématique",
+        "category": "math"
+       },
+       {
+        "name": "Outils de programmation 2",
+        "category": "info"
+       },
+       {
+        "name": "Histoire des mathématiques",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": [
+       {
+        "name": "Analyse 4",
+        "category": "math"
+       },
+       {
+        "name": "Algèbre 4",
+        "category": "math"
+       },
+       {
+        "name": "Analyse complexe",
+        "category": "math"
+       },
+       {
+        "name": "Analyse numérique 2",
+        "category": "math"
+       },
+       {
+        "name": "Probabilités",
+        "category": "math"
+       },
+       {
+        "name": "Géométrie",
+        "category": "math"
+       },
+       {
+        "name": "Application des mathématiques aux autres sciences",
+        "category": "math"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "L3",
+    "title": "Troisième année",
+    "specialty": "Mathématiques",
+    "default_semester": "S5",
+    "order": 3,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     },
+     {
+      "code": "S5",
+      "order": 5,
+      "modules": [
+       {
+        "name": "Mesure et Intégration",
+        "category": "math"
+       },
+       {
+        "name": "Espaces vectoriels normés",
+        "category": "math"
+       },
+       {
+        "name": "Équations Différentielles",
+        "category": "math"
+       },
+       {
+        "name": "Équations de la physique mathématique",
+        "category": "math"
+       },
+       {
+        "name": "Optimisation sans contraintes",
+        "category": "math"
+       },
+       {
+        "name": "Initiation à la didactique des mathématiques",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S6",
+      "order": 6,
+      "modules": [
+       {
+        "name": "Transformations intégrales dans les espaces Lp",
+        "category": "math"
+       },
+       {
+        "name": "Géométrie différentielle",
+        "category": "math"
+       },
+       {
+        "name": "Éthique et déontologie",
+        "category": "comp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "M1",
+    "title": "Première année Master",
+    "specialty": "Mathématiques",
+    "default_semester": "S1",
+    "order": 4,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": [
+       {
+        "name": "Analyse fonctionnelle",
+        "category": "math"
+       },
+       {
+        "name": "Distributions",
+        "category": "math"
+       },
+       {
+        "name": "Théorie spectrale des opérateurs",
+        "category": "math"
+       },
+       {
+        "name": "Fonctions analytiques",
+        "category": "math"
+       },
+       {
+        "name": "Fonctions spéciales",
+        "category": "math"
+       },
+       {
+        "name": "Analyse non archimédienne",
+        "category": "math"
+       },
+       {
+        "name": "Anglais",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": []
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     }
+    ]
+   },
+   {
+    "code": "M2",
+    "title": "Deuxième année Master",
+    "specialty": "Mathématiques",
+    "default_semester": "S3",
+    "order": 5,
+    "semesters": [
+     {
+      "code": "S1",
+      "order": 1,
+      "modules": []
+     },
+     {
+      "code": "S2",
+      "order": 2,
+      "modules": []
+     },
+     {
+      "code": "S3",
+      "order": 3,
+      "modules": [
+       {
+        "name": "Analyse multivoque",
+        "category": "math"
+       },
+       {
+        "name": "Analyse asymptotique",
+        "category": "math"
+       },
+       {
+        "name": "Analyse numérique des EDP",
+        "category": "math"
+       },
+       {
+        "name": "Optimisation",
+        "category": "math"
+       },
+       {
+        "name": "Équations aux différences",
+        "category": "math"
+       },
+       {
+        "name": "Méthodologie du mémoire",
+        "category": "comp"
+       },
+       {
+        "name": "Législation",
+        "category": "comp"
+       },
+       {
+        "name": "Anglais",
+        "category": "comp"
+       }
+      ]
+     },
+     {
+      "code": "S4",
+      "order": 4,
+      "modules": []
+     }
+    ]
+   }
+  ]
+ }
+]

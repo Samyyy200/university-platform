@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Science &amp; Technology (ST) | University of Boumerdes{% endblock %}
+{% block content %}
+    <section id="page-st" class="page-section active">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <a href="{% url 'specialties' %}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-xs font-medium text-slate-300 hover:text-amber-300 transition mb-5">
+            <span>←</span>
+            <span>Back to Specialties</span>
+          </a>
+          <span class="block text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">LMD System • Academic Curricula</span>
+          <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Science &amp; Technology (ST)</h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Explore the full ST curriculum, from L1 Common Core to the Master in Embedded Systems Electronics.</p>
+        </div>
+        <div id="portalRoot" data-program="st"></div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'portal/js/curriculum.js' %}"></script>
+{% endblock %}

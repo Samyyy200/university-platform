@@ -1,0 +1,32 @@
+[
+  {
+    "code": "macaro",
+    "title": "Demande Macaro",
+    "tag": "University Transport",
+    "description": "University transport card (Macaro) application: enrollment certificate, 2 ID photos, and proof of residence."
+  },
+  {
+    "code": "chifa",
+    "title": "Demande carte chifa",
+    "tag": "Social Security",
+    "description": "Student CNAS affiliation for the Chifa card: current enrollment certificate, birth certificate, and ID copy."
+  },
+  {
+    "code": "email-univ",
+    "title": "Demande email universitaire",
+    "tag": "Digital Account",
+    "description": "Activation of your institutional @univ-boumerdes.dz email address through the IT / Student Affairs office."
+  },
+  {
+    "code": "certificat",
+    "title": "Demande certificat scolarité",
+    "tag": "Student Affairs",
+    "description": "Collection or duplicate of your enrollment certificate from the Faculty of Sciences Student Affairs office."
+  },
+  {
+    "code": "perte",
+    "title": "Déclaration de perte de la carte",
+    "tag": "Student ID Card",
+    "description": "Procedure to report a lost student ID card and request a replacement from the administration."
+  }
+]

@@ -1,0 +1,68 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Campus Map | University of Boumerdes{% endblock %}
+{% block content %}
+    <section id="page-map" class="page-section active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Orientation Campus</span>
+            <h1 class="font-serif text-4xl sm:text-5xl text-white mt-1">MAP INIM</h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Zoom Controls -->
+            <div class="inline-flex items-center bg-white/[0.06] border border-white/10 rounded-xl p-1">
+              <button type="button" id="zoomOutBtn" class="px-3 py-1.5 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition" title="Zoom arrière">−</button>
+              <span id="zoomLabel" class="px-2.5 text-xs font-medium text-slate-300">100%</span>
+              <button type="button" id="zoomInBtn" class="px-3 py-1.5 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition" title="Zoom avant">+</button>
+              <button type="button" id="zoomResetBtn" class="px-2.5 py-1.5 text-xs text-amber-300 hover:bg-white/10 rounded-lg transition">Reset</button>
+            </div>
+
+            <button type="button" id="downloadMapBtn" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-semibold text-sm">
+              <span>Download</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Map Display Frame -->
+        <div class="glass-card rounded-3xl p-4 sm:p-6 overflow-hidden">
+          <div class="overflow-auto rounded-2xl bg-white/95 border border-white/20 max-h-[72vh] flex justify-center items-start p-2">
+            <img id="mapImage" src="{% static 'portal/images/asset_2.jpg' %}" alt="Plan de la Faculté des Sciences - MAP INIM" class="max-w-full h-auto transition-transform duration-300 origin-top-center rounded-xl" />
+          </div>
+
+          <!-- Quick Department Legend from the Map -->
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">Bloc 1</span>
+              <span class="text-slate-300">Dépt. Chimie</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">Bloc 2</span>
+              <span class="text-slate-300">Dépt. Biologie</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">Bloc 3</span>
+              <span class="text-slate-300">Dépt. Mathématiques</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">Bloc 5</span>
+              <span class="text-slate-300">Dépt. Informatique</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">Bloc 6</span>
+              <span class="text-slate-300">Dépt. Physique</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <span class="text-amber-300 font-semibold block">AP</span>
+              <span class="text-slate-300">Amphithéâtre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'portal/js/map.js' %}"></script>
+{% endblock %}

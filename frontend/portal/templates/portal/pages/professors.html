@@ -1,0 +1,27 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Professor Emails | University of Boumerdes{% endblock %}
+{% block content %}
+    <section id="page-emails" class="page-section active">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Contacts Enseignants</span>
+          <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Professor Emails</h1>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-xl mb-10">
+          <input id="profSearchInput" type="text" placeholder="Search ..." class="w-full pl-6 pr-14 py-4 rounded-full bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/20 transition-all text-base" />
+          <svg class="w-5 h-5 text-amber-400 absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+
+        <!-- Professors List -->
+        <div id="profList" class="space-y-5">
+          <!-- Populated dynamically with Yahiaten, Boulif, Mokrani -->
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'portal/js/professors.js' %}"></script>
+{% endblock %}

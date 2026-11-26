@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Computer Science | University of Boumerdes{% endblock %}
+{% block content %}
+    <section id="page-informatique" class="page-section active">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <a href="{% url 'specialties' %}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-xs font-medium text-slate-300 hover:text-amber-300 transition mb-5">
+            <span>←</span>
+            <span>Back to Specialties</span>
+          </a>
+          <span class="block text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Academic Programs • Software Engineering</span>
+          <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Computer Science</h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Explore the full Computer Science Engineering curriculum (Years 1–5, S1–S10) and Computer Science LMD.</p>
+        </div>
+
+        <div id="portalRoot" data-program="info"></div>
+
+        <div class="mt-6">
+          <button type="button" id="lmdInfoBtn" class="glass-card w-full rounded-2xl px-6 sm:px-8 py-6 flex items-center justify-between text-left group">
+            <span class="font-serif text-3xl sm:text-4xl text-white group-hover:text-amber-300 transition-colors">Computer Science LMD</span>
+            <svg class="w-6 h-6 text-slate-300 group-hover:text-amber-300 group-hover:translate-x-1.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'portal/js/curriculum.js' %}"></script>
+{% endblock %}

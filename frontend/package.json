@@ -1,0 +1,12 @@
+{
+  "name": "4student-frontend",
+  "private": true,
+  "description": "Tailwind build for the 4 STUDENT frontend (output is committed, Node is only needed to rebuild it).",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o portal/static/portal/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o portal/static/portal/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -1,0 +1,64 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}4 STUDENT — Specialties | University of Boumerdes{% endblock %}
+{% block content %}
+    <section id="page-specialities" class="page-section active">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Academic Programs • University of Boumerdes</span>
+          <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Specialties</h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">Choose a field of study to explore its academic levels, years, semesters, and full course programs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Informatique -->
+          <a href="{% url 'info' %}" class="glass-card rounded-2xl p-7 text-left group flex flex-col justify-between min-h-[230px]">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9 3 3-3 3m5 0h3M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">Engineering &amp; LMD</span>
+              <h2 class="font-serif text-3xl text-white mt-1 group-hover:text-amber-300 transition-colors">Computer Science</h2>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">Computer Science Engineering (Software Engineering, Years 1–5) & Computer Science LMD.</p>
+            </div>
+            <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-amber-300">
+              <span>Explore program</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- Card 2: Mathématiques -->
+          <a href="{% url 'mi' %}" class="glass-card rounded-2xl p-7 text-left group flex flex-col justify-between min-h-[230px]">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M4 5h16l-6 7 6 7"/></svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">LMD System • L1 → M2</span>
+              <h2 class="font-serif text-3xl text-white mt-1 group-hover:text-amber-300 transition-colors">Mathematics</h2>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">MI Common Core (L1), Bachelor in Mathematics (L2–L3) & Master in Mathematics (M1–M2).</p>
+            </div>
+            <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-amber-300">
+              <span>Explore program</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Sciences et Technologies (ST) -->
+          <a href="{% url 'st' %}" class="glass-card rounded-2xl p-7 text-left group flex flex-col justify-between min-h-[230px]">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">LMD System • L1 → M2</span>
+              <h2 class="font-serif text-3xl text-white mt-1 group-hover:text-amber-300 transition-colors">Science &amp; Technology (ST)</h2>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">ST Common Core (L1), Electronics (L2–L3) & Master in Embedded Systems (M1–M2).</p>
+            </div>
+            <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-amber-300">
+              <span>Explore program</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+{% endblock %}
