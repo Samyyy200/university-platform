@@ -3,6 +3,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path("admin-panel/", views.admin_panel, name="admin_panel"),
     path("", views.home, name="home"),
     path("map/", views.map_page, name="map"),
     path("requests/", views.requests_page, name="requests"),

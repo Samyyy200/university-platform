@@ -27,6 +27,9 @@ class LoginSerializer(TokenObtainPairSerializer):
 
     def validate(self, attrs):
         data = super().validate(attrs)
+        if self.user.role != User.Role.STAFF:
+            from rest_framework.exceptions import AuthenticationFailed
+            raise AuthenticationFailed("Student login is disabled. Only staff accounts can sign in.")
         data["user"] = UserSerializer(self.user).data
         return data
 

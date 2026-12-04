@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import render
 
@@ -27,3 +28,7 @@ def healthz(request):
 
 def not_found(request, exception=None):
     return render(request, "portal/404.html", {"active": ""}, status=404)
+
+
+def admin_panel(request):
+    return render(request, "portal/admin.html", {"portal_config": {"api": settings.API_ORIGINS}})

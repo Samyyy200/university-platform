@@ -109,3 +109,13 @@ no CDN is used. Only if you add new Tailwind classes: `cd frontend && npm instal
 
 Arabic / RTL interface, password reset by e-mail, Celery for async e-mails, refresh-token
 blacklist / httpOnly cookies, self-hosted fonts, centralised logging, Kubernetes manifests.
+
+
+## Updated interfaces
+
+- Student portal: http://127.0.0.1:8000/
+- Administrator dashboard: http://127.0.0.1:8000/admin-panel/
+- The student portal uses the supplied `User_interface.html` design.
+- The administrator dashboard uses the supplied `Admin_interface.html` design.
+- Administrator edits are saved in this browser's local storage and are read by the student portal on the same origin.
+- Admin sign-in uses a staff account (development seed: `staff01` / `staff12345`). Student login is disabled.
