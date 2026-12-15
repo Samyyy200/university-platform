@@ -5,7 +5,6 @@ from django.urls import reverse
 class PageTests(SimpleTestCase):
     def test_every_page_renders_with_shared_layout(self):
         for name in [
-            "home",
             "map",
             "requests",
             "specialties",
@@ -24,6 +23,11 @@ class PageTests(SimpleTestCase):
                 self.assertNotIn("cdn.tailwindcss.com", html)
                 self.assertNotIn("Alderwick", html)
 
+    def test_home_renders(self):
+        resp = self.client.get(reverse("home"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("student-interface.js", resp.content.decode())
+
     def test_active_tab_is_highlighted(self):
         html = self.client.get(reverse("professors")).content.decode()
         self.assertEqual(html.count('aria-current="page"'), 1)
@@ -37,14 +41,14 @@ class PageTests(SimpleTestCase):
             self.assertIn(f'data-program="{code}"', html)
 
     def test_config_is_exposed_as_json(self):
-        html = self.client.get(reverse("home")).content.decode()
+        html = self.client.get(reverse("map")).content.decode()
         self.assertIn('id="fs-config"', html)
         self.assertIn('"academic"', html)
         self.assertIn('"/requests/"', html)
 
     @override_settings(API_ORIGINS={"auth": "", "students": "", "academic": "", "requests": ""})
     def test_same_origin_api_for_gateway(self):
-        html = self.client.get(reverse("home")).content.decode()
+        html = self.client.get(reverse("map")).content.decode()
         self.assertIn('"auth": ""', html)
 
     def test_healthz(self):

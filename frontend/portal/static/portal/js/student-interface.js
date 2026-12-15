@@ -83,7 +83,7 @@
         },
       ]);
 
-      const PROFESSORS = (window.PORTAL_ADMIN_DB && Array.isArray(window.PORTAL_ADMIN_DB.professors) ? window.PORTAL_ADMIN_DB.professors.map(p => ({...p, dept: p.dept || p.department || ''})) : [
+      const PROFESSORS = (window.PORTAL_ADMIN_DB && Array.isArray(window.PORTAL_ADMIN_DB.professors) ? window.PORTAL_ADMIN_DB.professors.map(p => ({...p, dept: p.dept || p.department || '', facultyName: ((window.PORTAL_ADMIN_DB.faculties || []).find(f => f.id === p.facultyId) || {}).name || ''})) : [
         {
           id: 'yahiaten',
           name: 'Yahiaten',
@@ -178,7 +178,7 @@
       function navigateTo(pageKey) {
         if (pageKey === 'speciality') pageKey = 'specialities';
         if (!pages[pageKey]) return;
-        const navGroup = pageKey === 'demandeDetail' ? 'demande' : (pageKey === 'professorDetail' ? 'emails' : (['specialities', 'inim', 'informatique', 'informatiqueLmd', 'infoEngineer', 'infoLmd', 'st', 'mi'].includes(pageKey) ? 'specialities' : pageKey));
+        const navGroup = pageKey === 'demandeDetail' ? 'demande' : (pageKey === 'professorDetail' ? 'emails' : ((['specialities', 'inim', 'informatique', 'informatiqueLmd', 'infoEngineer', 'infoLmd', 'st', 'mi'].includes(pageKey) || String(pageKey).startsWith('faculty_')) ? 'specialities' : pageKey));
         Object.keys(pages).forEach(k => {
           pages[k].classList.toggle('active', k === pageKey);
         });
@@ -203,6 +203,126 @@
       document.querySelectorAll('[data-nav]').forEach(el => {
         el.addEventListener('click', () => navigateTo(el.dataset.nav));
       });
+
+      // ---- Faculties and fields added from the admin dashboard ----
+      // The static INIM card stays as it is. Every other faculty saved in the admin
+      // dashboard gets its own card + page, and extra INIM fields are listed on the INIM page.
+      function renderAdminFaculties() {
+        const adminDb = window.PORTAL_ADMIN_DB;
+        if (!adminDb || !Array.isArray(adminDb.faculties)) return;
+        const BUILTIN_FIELD_KEYS = ['info', 'infoLmd', 'st', 'mi'];
+        const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const rows = (key) => (Array.isArray(adminDb[key]) ? adminDb[key] : []);
+        const byOrder = (a, b) => (a.order || 0) - (b.order || 0);
+        const empty = (text) => `<p class="text-sm text-slate-500 mt-2">${text}</p>`;
+
+        function fieldTree(field) {
+          const specialties = rows('specialties').filter((s) => s.fieldId === field.id);
+          const inner = specialties.length ? specialties.map((sp) => {
+            const years = rows('years').filter((y) => y.specialtyId === sp.id).sort(byOrder);
+            const yearsHtml = years.length ? years.map((y) => {
+              const sems = rows('semesters').filter((s) => s.yearId === y.id).sort(byOrder);
+              const semsHtml = sems.length ? sems.map((sem) => {
+                const mods = rows('modules').filter((m) => m.semesterId === sem.id).sort(byOrder);
+                const modsHtml = mods.length
+                  ? `<ul class="mt-2 grid sm:grid-cols-2 gap-2">${mods.map((m) => `<li class="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-sm text-slate-200">${esc(m.name)}</li>`).join('')}</ul>`
+                  : empty('No modules yet.');
+                return `<div class="mt-4"><div class="text-xs uppercase tracking-[0.16em] text-sky-300 font-semibold">${esc(sem.name || sem.code)}</div>${modsHtml}</div>`;
+              }).join('') : empty('No semesters yet.');
+              return `<details class="mt-3 rounded-xl bg-white/[0.04] border border-white/10 p-4"><summary class="cursor-pointer font-medium text-white">${esc(y.title || y.name || y.code)}</summary>${semsHtml}</details>`;
+            }).join('') : empty('No academic years yet.');
+            return `<div class="mt-5"><h4 class="font-serif text-lg text-amber-300">${esc(sp.name)}</h4>${sp.description ? `<p class="text-sm text-slate-400 mt-1">${esc(sp.description)}</p>` : ''}${yearsHtml}</div>`;
+          }).join('') : empty('No specialties yet.');
+          return `<article class="glass-card rounded-2xl p-6 sm:p-7"><span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">Academic field</span><h3 class="font-serif text-2xl text-white mt-1">${esc(field.name)}</h3>${field.description ? `<p class="text-sm text-slate-400 mt-2">${esc(field.description)}</p>` : ''}${inner}</article>`;
+        }
+
+        // Extra fields added to the existing INIM faculty
+        const inimGrid = pages.inim && pages.inim.querySelector('.grid');
+        const inimExtra = rows('fields').filter((f) => f.facultyId === 'fac_inim' && !BUILTIN_FIELD_KEYS.includes(f.pageKey));
+        if (inimGrid && inimExtra.length) {
+          const box = document.createElement('div');
+          box.className = 'mt-8 grid grid-cols-1 gap-6';
+          box.innerHTML = inimExtra.map(fieldTree).join('');
+          inimGrid.insertAdjacentElement('afterend', box);
+        }
+
+        // New faculties
+        const host = pages.specialities && pages.specialities.querySelector('.max-w-6xl');
+        if (!host) return;
+        const list = document.createElement('div');
+        list.className = 'mt-6 space-y-6';
+        host.appendChild(list);
+
+        rows('faculties').filter((f) => f.id !== 'fac_inim').forEach((f) => {
+          const key = 'faculty_' + f.id;
+          const fields = rows('fields').filter((x) => x.facultyId === f.id);
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'glass-card w-full rounded-3xl p-7 sm:p-9 text-left group grid md:grid-cols-[auto_1fr_auto] items-center gap-6';
+          card.innerHTML = `
+            <div class="w-16 h-16 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V8l7-5 7 5v13M9 12h6M9 16h6"/></svg>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">${esc(f.description || 'Faculty')}</span>
+              <h2 class="font-serif text-3xl sm:text-4xl text-white mt-1 group-hover:text-amber-300 transition-colors">${esc(f.name)}</h2>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">${fields.length} academic field${fields.length === 1 ? '' : 's'}</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm font-semibold text-amber-300">
+              <span>Explore ${esc(f.name)}</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>`;
+          card.addEventListener('click', () => navigateTo(key));
+          list.appendChild(card);
+
+          // Card on the home page ("Universities of Boumerdes" section)
+          const homeBtn = document.getElementById('inimShowMoreBtn');
+          const homeAnchor = homeBtn && homeBtn.closest('.glass-card');
+          if (homeAnchor && homeAnchor.parentNode) {
+            const homeCard = document.createElement('div');
+            homeCard.className = 'glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 max-w-3xl mt-6';
+            homeCard.innerHTML = `
+              <div class="flex items-center gap-6">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex-shrink-0 flex items-center justify-center">
+                  <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V8l7-5 7 5v13M9 12h6M9 16h6"/></svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-2">Université de Boumerdes</span>
+                  <h3 class="font-serif text-3xl sm:text-4xl text-white">${esc(f.name)}</h3>
+                  ${f.description ? `<p class="text-slate-400 text-sm sm:text-base mt-1">${esc(f.description)}</p>` : ''}
+                </div>
+              </div>
+              <button type="button" data-faculty-more class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-obsidian border border-white/15 text-white font-medium text-sm transition-all duration-300 group">
+                <span>Show more</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>`;
+            homeCard.querySelector('[data-faculty-more]').addEventListener('click', () => navigateTo(key));
+            homeAnchor.parentNode.appendChild(homeCard);
+          }
+
+
+          const section = document.createElement('section');
+          section.id = 'page-' + key;
+          section.className = 'page-section';
+          section.innerHTML = `
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+              <div class="mb-10">
+                <button type="button" data-back class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-xs font-medium text-slate-300 hover:text-amber-300 transition mb-5">
+                  <span>←</span><span>Back to University Faculties</span>
+                </button>
+                <span class="block text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">${esc(f.description || 'Faculty')} • ${esc(f.name)}</span>
+                <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">Academic Fields</h1>
+              </div>
+              <div class="grid grid-cols-1 gap-6">${fields.length ? fields.map(fieldTree).join('') : '<p class="text-slate-400">No academic fields have been added to this faculty yet.</p>'}</div>
+            </div>`;
+          section.querySelector('[data-back]').addEventListener('click', () => navigateTo('specialities'));
+          pages.inim.parentNode.insertBefore(section, pages.inim);
+          pages[key] = section;
+          SEARCH_INDEX.push({ label: esc(`${f.name}${f.description ? ' — ' + f.description : ''}`), page: key });
+        });
+      }
+      renderAdminFaculties();
 
       mobileMenuBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('hidden');
@@ -431,10 +551,11 @@
       const profSearchInput = document.getElementById('profSearchInput');
       const professorDetail = document.getElementById('professorDetail');
 
+      let profFaculty = '';
       function renderProfessors(filter = '') {
         const q = filter.trim().toLowerCase();
         const filtered = PROFESSORS.filter(p =>
-          p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q)
+          (!profFaculty || p.facultyId === profFaculty) && (p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q) || (p.facultyName || '').toLowerCase().includes(q))
         );
         if (!filtered.length) {
           profList.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">Aucun professeur trouvé pour "${filter}".</div>`;
@@ -449,6 +570,7 @@
               <div>
                 <h3 class="font-serif text-3xl text-white">${p.name}</h3>
                 <p class="text-sm text-slate-300 mt-1">email: <span class="text-amber-300">${p.email}</span></p>
+                ${p.facultyName ? `<p class="text-xs uppercase tracking-[0.14em] text-amber-400 font-semibold mt-1.5">${p.facultyName}</p>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-3">
@@ -464,6 +586,32 @@
 
       renderProfessors();
       profSearchInput.addEventListener('input', (e) => renderProfessors(e.target.value));
+      // University filter buttons above the professors list
+      (function buildProfFacultyFilter() {
+        const usedIds = new Set(PROFESSORS.map(p => p.facultyId).filter(Boolean));
+        const faculties = ((window.PORTAL_ADMIN_DB && window.PORTAL_ADMIN_DB.faculties) || []).filter(f => usedIds.has(f.id));
+        if (!faculties.length) return;
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const bar = document.createElement('div');
+        bar.id = 'profFacultyFilter';
+        bar.className = 'flex flex-wrap items-center gap-2 mt-5 mb-6';
+        const options = [{ id: '', name: 'All' }, ...faculties.map(f => ({ id: f.id, name: f.name }))];
+        const base = 'px-4 py-2 rounded-full text-sm font-medium border transition ';
+        const on = 'bg-amber-400 text-obsidian border-amber-400 font-semibold';
+        const off = 'bg-white/[0.06] text-slate-200 border-white/10 hover:bg-white/15';
+        bar.innerHTML = options.map(o => `<button type="button" data-prof-faculty="${esc(o.id)}" class="${base}${o.id === profFaculty ? on : off}">${esc(o.name)}</button>`).join('');
+        bar.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-prof-faculty]');
+          if (!btn) return;
+          profFaculty = btn.dataset.profFaculty;
+          bar.querySelectorAll('[data-prof-faculty]').forEach(b => {
+            b.className = base + (b.dataset.profFaculty === profFaculty ? on : off);
+          });
+          renderProfessors(profSearchInput.value);
+        });
+        profList.parentNode.insertBefore(bar, profList);
+      })();
+
 
       function renderProfessorDetail(professor) {
         professorDetail.innerHTML = `
@@ -474,7 +622,7 @@
                   ${professor.name.charAt(0)}
                 </div>
                 <div>
-                  <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">${professor.dept}</span>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-semibold">${professor.facultyName ? professor.facultyName + ' • ' : ''}${professor.dept}</span>
                   <h1 class="font-serif text-4xl sm:text-5xl text-white mt-2">${professor.name}</h1>
                   <p class="mt-2 text-sm text-slate-400">Informations de contact et localisation</p>
                 </div>
